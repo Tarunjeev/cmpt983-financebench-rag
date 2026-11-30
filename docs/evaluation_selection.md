@@ -71,24 +71,62 @@ The final selection contains:
 | Duplicate question IDs | 0 |
 | Missing required values | 0 |
 
+### Representativeness of the Core 80 Questions
+
+The original 80 questions were selected using stratified random
+sampling (seed 42), preserving coverage across FinanceBench's
+three original question types.
+
+| Characteristic | Core 80 | Full FinanceBench | Coverage |
+|---|---:|---:|---:|
+| Questions | 80 | 150 | 53.3% |
+| Unique companies | 31 | 32 | 96.9% |
+| Unique source documents | 58 | 84 | 69.0% |
+
+The selected questions cover the following filing types:
+
+| Filing type | Questions |
+|---|---:|
+| 10-K | 60 |
+| Earnings releases | 9 |
+| 10-Q | 8 |
+| 8-K | 3 |
+| **Total** | **80** |
+
+We stratified using FinanceBench's original `question_type` rather
+than our lookup/numerical categories because `question_reasoning`
+is missing for all 50 original novel-generated questions.
+
+This preserves the original dataset's question-type diversity
+without manually classifying all 150 questions before sampling.
+
 ## 7. Research Evaluation Categories
 
-In addition to the original FinanceBench categories, we introduced two research-specific classifications:
+In addition to the original FinanceBench `question_type` categories, we introduced two research-specific classifications:
 
-- **Lookup:** Questions that can be answered by directly extracting or interpreting reported information without performing new arithmetic.
+- **Lookup:** Questions answered by extracting or interpreting reported information without performing new arithmetic.
 - **Numerical:** Questions requiring arithmetic, ratios, percentages, or other numerical calculations.
 
-The preliminary classification resulted in:
+Direct extraction of a reported financial figure is classified as lookup if no new calculation is required.
+
+The finalized classification for the original 80 questions is:
 
 | Evaluation category | Questions |
 |---|---:|
-| Numerical | 45 |
-| Lookup | 35 |
+| Numerical | 43 |
+| Lookup | 37 |
 | **Total** | **80** |
 
-Classification was based on the provided reasoning annotations and manual review of questions with missing or ambiguous reasoning labels.
+Classifications were derived from FinanceBench's `question_reasoning` annotations and manual review of missing or ambiguous labels.
 
-Some borderline cases require additional evidence verification, so these labels should be treated as provisional until reviewed.
+The following cases received additional review:
+
+- `financebench_id_00206` (JPMorgan): Lookup, because the answer requires conceptual interpretation rather than calculation.
+- `financebench_id_00720` (American Express): Lookup, because the answer requires conceptual interpretation rather than calculation.
+- `financebench_id_01930` (Amcor): Numerical, retained following evidence review of the financial growth adjustments.
+
+These classifications are finalized for the original 80-question evaluation subset.
+
 
 ## 8. Source Document Availability
 
