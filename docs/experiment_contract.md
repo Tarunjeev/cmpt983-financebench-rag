@@ -127,7 +127,7 @@ source PDFs required by the remaining 70 FinanceBench questions
 New documents use the same extraction and chunking settings, and
 all 168 unique gold evidence pages are represented.
 
-Extracted chunk text is lowercased and token-spaced during processing.
+Extracted chunk text preserves original PDF casing and number formatting via tokenizer character offsets.
 All chunks retain their original document and page metadata.
 
 The chunking process must preserve document and page metadata.
