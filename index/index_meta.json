@@ -9,8 +9,8 @@
   "normalized": true,
   "passage_prefix": "",
   "chunks_path": "data/chunks.jsonl",
-  "chunks_sha256": "4f56f9e6bbffe9685b771e70d05a8184ecb45e980e73b7102ea62ffdf403b872",
+  "chunks_sha256": "a95dca4e945d7cb23cce6c6d73b4223e9420feae1a7d92582dd9220a8ebd982a",
   "device_used": "cuda",
   "batch_size": 128,
-  "build_seconds": 289.59
+  "build_seconds": 269.48
 }
