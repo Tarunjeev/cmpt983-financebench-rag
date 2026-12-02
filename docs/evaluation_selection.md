@@ -148,7 +148,7 @@ The evaluation file is stored as:
 
 `data/eval_set.jsonl`
 
-Each JSONL record includes:
+The file contains all **150** public FinanceBench questions (`80` in `core80` followed by `70` in `extended`). Each JSONL record includes:
 
 - `question_id`
 - `question`
@@ -160,27 +160,24 @@ Each JSONL record includes:
 - `question_reasoning`
 - `answer`
 - `evidence`
+- `eval_subset` (`core80` or `extended`)
 
-Supporting evidence is stored as a list containing the document name and zero-based evidence page number.
+Supporting evidence is stored as a list of deduplicated `{doc_name, page_number}` objects using zero-based page indexing.
 
 ## 10. Data Leakage Prevention
 
-The reference answers and ground-truth evidence pages are retained strictly for evaluation purposes.
+In accordance with `docs/experiment_contract.md` and `configs/experiment.json`, retrieval and generation code must receive only:
 
-During answer generation:
+- `question_id`
+- `question`
 
-- The LLM receives the question.
-- RAG systems receive retrieved document passages.
-- Gold reference answers are not supplied to the LLM.
-- Gold evidence pages are not used to select retrieved passages.
+All remaining fields (`company`, `doc_name`, `doc_period`, `question_type`, `question_category`, `question_reasoning`, `eval_subset`, `answer`, and `evidence`) are strictly evaluation-only and must never be supplied to the main retrieval or generation systems (A, B, C1, C2).
 
-## 11. Reproducibility and Future Expansion
+## 11. Reproducibility and Full-Set Coverage
 
-The selection uses a fixed random seed of 42 and a documented allocation across the original FinanceBench categories.
+The `core80` selection uses a fixed random seed of 42 and a documented proportional allocation (`27 / 27 / 26`) across the original FinanceBench categories.
 
-The selected 80 question IDs are preserved in the evaluation JSONL file.
-
-If the project is later expanded to all 150 public questions, the updated dataset will be versioned and every system will be evaluated on the same expanded question set.
+All 80 `core80` question IDs are preserved unchanged in `data/eval_set.jsonl`, together with the remaining 70 FinanceBench questions tagged `"eval_subset": "extended"` (150 total). Systems can be evaluated and reported on `core80` alone and on the complete 150-question set using the same file.
 
 ## 12. Related Issues
 
