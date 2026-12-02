@@ -1,11 +1,10 @@
-
 {
   "evaluation": {
     "dataset_path": "data/eval_set.jsonl",
     "question_count": 150,
     "evaluation_subsets": {
-    "core80": 80,
-    "extended": 70
+      "core80": 80,
+      "extended": 70
     },
     "random_seed": 42,
     "page_index_base": 0,
@@ -18,7 +17,8 @@
       "doc_period",
       "question_type",
       "question_category",
-      "question_reasoning"
+      "question_reasoning",
+      "eval_subset"
     ]
   },
   "documents": {
@@ -52,17 +52,17 @@
     "answers": "results/answers_{system}.jsonl"
   },
   "systems": ["A", "B", "C1", "C2"],
-    "diagnostic_systems": {
+  "diagnostic_systems": {
     "B_wrongctx": {
-        "purpose": "Test whether answers rely on model memory rather than retrieved context",
-        "context_source": "Different company",
-        "generation_enabled": true
-        },
+      "purpose": "Test whether answers rely on model memory rather than retrieved context",
+      "context_source": "Different company",
+      "generation_enabled": true
+    },
     "C1_oracle": {
-        "purpose": "Measure metadata-filtering performance without question-parsing errors",
-        "uses_gold_metadata": true,
-        "retrieval_only": true,
-        "generation_enabled": false
-        }
+      "purpose": "Measure metadata-filtering performance without question-parsing errors",
+      "uses_gold_metadata": true,
+      "retrieval_only": true,
+      "generation_enabled": false
     }
+  }
 }

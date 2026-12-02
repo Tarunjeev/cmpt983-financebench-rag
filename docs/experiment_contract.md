@@ -115,14 +115,17 @@ Document extraction and chunking use the following fixed settings:
 
 ### Stage 2 — Extended Evaluation
 
-The document corpus will be expanded to include any additional
-source PDFs required by the remaining 70 FinanceBench questions.
+The document corpus has been expanded to include all additional
+source PDFs required by the remaining 70 FinanceBench questions
+(PR #14):
 
-The existing 58 PDFs and their chunks will be preserved.
-New documents will use the same extraction and chunking settings.
+- Source PDFs: 84 (preserving the original 58 PDFs)
+- Total chunks: 29,752
+- Maximum chunk size: 384 tokens
+- Chunk overlap: 64 tokens
 
-The expanded document corpus must be finalized before running
-Systems B, C1, and C2 on the full 150-question evaluation set.
+New documents use the same extraction and chunking settings, and
+all 168 unique gold evidence pages are represented.
 
 Extracted chunk text is lowercased and token-spaced during processing.
 All chunks retain their original document and page metadata.
@@ -200,8 +203,6 @@ documents, use a documented fallback strategy.
 
 Retrieve the top 5 chunks from the filtered candidates.
 
-Retrieve the top 5 relevant chunks from the filtered candidates.
-
 ### System C2 — Metadata Filtering + Reranking
 
 Apply the same metadata filtering as C1.
@@ -258,7 +259,7 @@ Kevin implements this diagnostic as part of Issue #7.
 | Reasoning effort | `low` |
 | Maximum completion tokens | 800 |
 | Include reasoning in output | False |
-| Evaluation set | Frozen 80 FinanceBench questions |
+| Evaluation set | 150 FinanceBench questions (core80: 80 + extended: 70) |
 | Prompt | Shared standardized prompt with optional retrieved context |
 
 All four systems (A, B, C1, C2) must use the same generator
@@ -297,8 +298,6 @@ must be recorded before running the experiments.
 11. Store all generated answers for reproducibility.
 
 ## 9. Evaluation Metrics
-
-### Retrieval Quality
 
 ### Retrieval Quality
 
@@ -394,9 +393,9 @@ defined in this document.
 
 ## 11. Contract Status
 
-Status: Proposed — pending team review.
+Status: Accepted (PR #12 merged).
 
-This contract must be reviewed and agreed upon before
-implementing dependent GitHub issues.
+All dependent GitHub issues follow the schemas and settings frozen
+in this document and in `configs/experiment.json`.
 
 Related issue: #2
