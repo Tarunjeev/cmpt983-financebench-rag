@@ -223,3 +223,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local/Colab FAISS index binaries & downloaded PDFs (keep index/index_meta.json tracked)
+index/faiss.index
+index/chunk_metadata.jsonl
+index/*.zip
+data/pdfs/
+
