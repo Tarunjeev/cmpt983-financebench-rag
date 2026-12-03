@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import statistics
 from pathlib import Path
 from typing import Any
@@ -13,18 +14,20 @@ from src.build_faiss_index import load_config, resolve_repo_root
 def load_eval_questions(
     repo_root: Path | None = None,
     include_company: bool = False,
-) -> list[dict[str, str]]:
+    include_doc_period: bool = False,
+) -> list[dict[str, Any]]:
     """Load evaluation questions while enforcing Fairness Rule #6.
 
     By default returns strictly ``{"question_id", "question"}`` for main
-    retrieval systems (B, C1, C2). Set ``include_company=True`` only for
-    explicitly labelled diagnostics (``B_wrongctx``, ``C1_oracle``).
+    retrieval systems (B, C1, C2). Set ``include_company=True`` and/or
+    ``include_doc_period=True`` only for explicitly labelled diagnostics
+    (``B_wrongctx``, ``C1_oracle``).
     """
     root = resolve_repo_root(repo_root)
     cfg = load_config(root)
     eval_path = root / cfg["evaluation"]["dataset_path"]
 
-    questions: list[dict[str, str]] = []
+    questions: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
 
     with eval_path.open("r", encoding="utf-8") as f:
@@ -43,17 +46,37 @@ def load_eval_questions(
             if not isinstance(q_text, str) or not q_text.strip():
                 raise ValueError(f"Empty question text for {qid!r} at line {line_num}")
 
-            item: dict[str, str] = {"question_id": qid, "question": q_text}
+            item: dict[str, Any] = {"question_id": qid, "question": q_text}
             if include_company:
                 company = record.get("company")
                 if not isinstance(company, str) or not company.strip():
                     raise ValueError(f"Missing/invalid company for {qid!r} at line {line_num}")
                 item["company"] = company
+            if include_doc_period:
+                doc_period = record.get("doc_period")
+                if not isinstance(doc_period, int) or isinstance(doc_period, bool):
+                    raise ValueError(
+                        f"Missing/invalid doc_period for {qid!r} at line {line_num}: {doc_period!r}"
+                    )
+                item["doc_period"] = doc_period
             questions.append(item)
 
     if not questions:
         raise ValueError(f"No questions loaded from {eval_path}")
     return questions
+
+
+def load_chunk_texts(chunks_path: Path) -> dict[str, str]:
+    """Load chunk_id -> text mapping from data/chunks.jsonl for reranking."""
+    texts: dict[str, str] = {}
+    with chunks_path.open("r", encoding="utf-8") as f:
+        for raw_line in f:
+            line = raw_line.strip()
+            if not line:
+                continue
+            record = json.loads(line)
+            texts[record["chunk_id"]] = record["text"]
+    return texts
 
 
 def encode_queries(
@@ -144,6 +167,7 @@ def validate_retrieval_file(
     expected_system: str,
     top_k: int,
     forbidden_company_by_qid: dict[str, str] | None = None,
+    score_bounds: tuple[float, float] | None = (-1.01, 1.01),
 ) -> dict[str, Any]:
     """Validate a retrieval JSONL file against the shared contract schema."""
     with output_path.open("r", encoding="utf-8") as f:
@@ -190,13 +214,17 @@ def validate_retrieval_file(
             raise AssertionError(f"{output_path} {qid}: duplicate chunk_ids {chunk_ids}")
 
         scores = [float(c["score"]) for c in top_chunks]
+        if any(not math.isfinite(s) for s in scores):
+            raise AssertionError(f"{output_path} {qid}: non-finite score {scores}")
         for i in range(len(scores) - 1):
             if scores[i] < scores[i + 1] - 1e-6:
                 raise AssertionError(
                     f"{output_path} {qid}: scores not descending {scores}"
                 )
-        if any(s < -1.01 or s > 1.01 for s in scores):
-            raise AssertionError(f"{output_path} {qid}: score out of bounds {scores}")
+        if score_bounds is not None:
+            lo, hi = score_bounds
+            if any(s < lo or s > hi for s in scores):
+                raise AssertionError(f"{output_path} {qid}: score out of bounds {scores}")
 
         top1_scores.append(scores[0])
 

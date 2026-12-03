@@ -27,7 +27,7 @@ Run all unit tests locally:
 | **PDF Extraction & Chunking (#4)** | Tarun | `notebooks/extract_and_chunk_pdfs.ipynb` | Colab | `data/chunks.jsonl` (29,752 chunks, 84 PDFs) |
 | **Shared FAISS Index (#5)** | Kevin | `notebooks/build_faiss_index.ipynb` or `.venv/bin/python src/build_faiss_index.py --verify` | Colab GPU (~4.5 min) | `index/faiss.index` *(gitignored)*, `index/chunk_metadata.jsonl` *(gitignored)*, `index/index_meta.json` |
 | **System B + `B_wrongctx` (#6)** | Kevin | `.venv/bin/python -m src.retrieve_b --verify` (or `notebooks/run_system_b.ipynb`) | Local CPU (~10 s) or Colab | `results/retrieval_B.jsonl`, `results/retrieval_B_wrongctx.jsonl` |
-| **System C1/C2 + `C1_oracle` (#7)** | Kevin | Reuses `src/retrieval_utils.py` (with `retrieval.query_prefix` from `configs/experiment.json`) | Colab GPU / Local CPU | `results/retrieval_C1.jsonl`, `results/retrieval_C2.jsonl`, `results/retrieval_C1_oracle.jsonl` |
+| **System C1/C2 + `C1_oracle` (#7)** | Kevin | `.venv/bin/python -m src.retrieve_c --stage all --verify` (or `notebooks/run_system_c.ipynb`) | Colab GPU (~30 s) or Local CPU (~3–6 min) | `results/retrieval_C1.jsonl`, `results/retrieval_C2.jsonl`, `results/retrieval_C1_oracle.jsonl` |
 | **System A Baseline (#8)** | Tarun | `notebooks/no_rag_baseline.ipynb` | Colab + Groq API | `results/answers_A.jsonl` (150 answers) |
 | **RAG Answer Generation (#9)** | Sabah | Uses `configs/experiment.json`, `prompts/shared_prompt.md`, and `results/retrieval_*.jsonl` | Colab + Groq API | `results/answers_{B,C1,C2,B_wrongctx}.jsonl` |
 | **Scoring & Failure Analysis (#10–#11)** | Sabah | Evaluates `results/retrieval_*.jsonl` & `results/answers_*.jsonl` against `data/eval_set.jsonl` | Colab / Local | Recall@5, Precision@5, accuracy, failure taxonomy |
