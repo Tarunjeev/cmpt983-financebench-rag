@@ -207,7 +207,7 @@ Retrieve the top 5 chunks from the filtered candidates.
 
 Apply the same metadata filtering as C1.
 
-Retrieve exactly 20 candidate chunks.
+Retrieve up to 20 candidate chunks from the filtered pool (returning all available filtered chunks when a company/year pool has fewer than 20, e.g., Amcor FY2022 with 19 chunks).
 
 Use the cross-encoder reranker to reorder candidates.
 

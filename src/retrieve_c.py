@@ -2,8 +2,8 @@
 
 Implements:
 - C1: corpus-derived company + fiscal-year filtering with 3-tier fallback (top-5)
-- C2: identical metadata filter -> top-20 vector candidates -> cross-encoder rerank
-      (BAAI/bge-reranker-base, raw logits) -> top-5
+- C2: identical metadata filter -> up to 20 vector candidates -> cross-encoder rerank
+      (BAAI/bge-reranker-base) -> top-5
 - C1_oracle: gold (company, doc_period) retrieval-only diagnostic (top-5)
 """
 

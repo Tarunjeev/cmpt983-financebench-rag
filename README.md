@@ -25,7 +25,7 @@ Run all unit tests locally:
 | **Contract & Config (#2)** | Tarun | Reference `configs/experiment.json` & `prompts/shared_prompt.md` | Repo | `configs/experiment.json`, `docs/experiment_contract.md` |
 | **Eval Set (#3)** | Tarun | `notebooks/prepare_evaluation_set.ipynb` | Colab / Local | `data/eval_set.jsonl` (150 rows: `core80` + `extended`) |
 | **PDF Extraction & Chunking (#4)** | Tarun | `notebooks/extract_and_chunk_pdfs.ipynb` | Colab | `data/chunks.jsonl` (29,752 chunks, 84 PDFs) |
-| **Shared FAISS Index (#5)** | Kevin | `notebooks/build_faiss_index.ipynb` or `.venv/bin/python src/build_faiss_index.py --verify` | Colab GPU (~4.5 min) | `index/faiss.index` *(gitignored)*, `index/chunk_metadata.jsonl` *(gitignored)*, `index/index_meta.json` |
+| **Shared FAISS Index (#5)** | Kevin | Already committed in `index/` (re-run `notebooks/build_faiss_index.ipynb` or `.venv/bin/python src/build_faiss_index.py --verify` only if `data/chunks.jsonl` changes) | Colab GPU (~4.5 min) | `index/faiss.index`, `index/chunk_metadata.jsonl`, `index/index_meta.json` |
 | **System B + `B_wrongctx` (#6)** | Kevin | `.venv/bin/python -m src.retrieve_b --verify` (or `notebooks/run_system_b.ipynb`) | Local CPU (~10 s) or Colab | `results/retrieval_B.jsonl`, `results/retrieval_B_wrongctx.jsonl` |
 | **System C1/C2 + `C1_oracle` (#7)** | Kevin | `.venv/bin/python -m src.retrieve_c --stage all --verify` (or `notebooks/run_system_c.ipynb`) | Colab GPU (~30 s) or Local CPU (~3–6 min) | `results/retrieval_C1.jsonl`, `results/retrieval_C2.jsonl`, `results/retrieval_C1_oracle.jsonl` |
 | **System A Baseline (#8)** | Tarun | `notebooks/no_rag_baseline.ipynb` | Colab + Groq API | `results/answers_A.jsonl` (150 answers) |
