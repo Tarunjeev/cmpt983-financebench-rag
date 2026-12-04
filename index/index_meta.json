@@ -1,0 +1,16 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "dimension": 384,
+  "num_chunks": 29752,
+  "chunks_total_in_file": 29752,
+  "is_subset_build": false,
+  "index_type": "IndexFlatIP",
+  "similarity": "cosine",
+  "normalized": true,
+  "passage_prefix": "",
+  "chunks_path": "data/chunks.jsonl",
+  "chunks_sha256": "a95dca4e945d7cb23cce6c6d73b4223e9420feae1a7d92582dd9220a8ebd982a",
+  "device_used": "cuda",
+  "batch_size": 128,
+  "build_seconds": 269.48
+}
