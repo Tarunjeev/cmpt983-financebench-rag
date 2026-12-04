@@ -8,7 +8,10 @@
     },
     "random_seed": 42,
     "page_index_base": 0,
-    "retrieval_inputs": ["question_id", "question"],
+    "retrieval_inputs": [
+      "question_id",
+      "question"
+    ],
     "eval_only_fields": [
       "company",
       "answer",
@@ -30,6 +33,7 @@
   },
   "retrieval": {
     "embedding_model": "BAAI/bge-small-en-v1.5",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
     "vector_index": "FAISS",
     "similarity": "cosine",
     "index_path": "index/faiss.index",
@@ -54,7 +58,12 @@
     "retrieval": "results/retrieval_{system}.jsonl",
     "answers": "results/answers_{system}.jsonl"
   },
-  "systems": ["A", "B", "C1", "C2"],
+  "systems": [
+    "A",
+    "B",
+    "C1",
+    "C2"
+  ],
   "diagnostic_systems": {
     "B_wrongctx": {
       "purpose": "Test whether answers rely on model memory rather than retrieved context",
