@@ -31,7 +31,7 @@ Run all unit tests locally:
 | **System A Baseline (#8)** | Tarun | `notebooks/no_rag_baseline.ipynb` | Colab + Groq API | `results/answers_A.jsonl` (150 answers) |
 | **RAG Answer Generation (#9)** | Sabah | `python -m src.generate_answers` | Colab + Groq API | `results/answers_{B,C1,C2,B_wrongctx}.jsonl` |
 | **Scoring (#10)** | Sabah | `python -m src.score_results` | Local / Colab | `results/scoring/summary.json`, `results/scoring/per_question.jsonl` |
-| **Failure Analysis (#11)** | Sabah | Analyze the scored answers and retrieval evidence | Local / Colab | Failure taxonomy |
+| **Failure Analysis (#11)** | Sabah | `python -m src.analyze_failures` | Local / Colab | `results/failure_analysis/` and [failure analysis](docs/failure_analysis.md) |
 
 
 ## Generate answers (#9)
