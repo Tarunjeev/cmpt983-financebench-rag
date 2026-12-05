@@ -30,7 +30,8 @@ Run all unit tests locally:
 | **System C1/C2 + `C1_oracle` (#7)** | Kevin | `.venv/bin/python -m src.retrieve_c --stage all --verify` (or `notebooks/run_system_c.ipynb`) | Colab GPU (~30 s) or Local CPU (~3–6 min) | `results/retrieval_C1.jsonl`, `results/retrieval_C2.jsonl`, `results/retrieval_C1_oracle.jsonl` |
 | **System A Baseline (#8)** | Tarun | `notebooks/no_rag_baseline.ipynb` | Colab + Groq API | `results/answers_A.jsonl` (150 answers) |
 | **RAG Answer Generation (#9)** | Sabah | `python -m src.generate_answers` | Colab + Groq API | `results/answers_{B,C1,C2,B_wrongctx}.jsonl` |
-| **Scoring & Failure Analysis (#10–#11)** | Sabah | Evaluates `results/retrieval_*.jsonl` & `results/answers_*.jsonl` against `data/eval_set.jsonl` | Colab / Local | Recall@5, Precision@5, accuracy, failure taxonomy |
+| **Scoring (#10)** | Sabah | `python -m src.score_results` | Local / Colab | `results/scoring/summary.json`, `results/scoring/per_question.jsonl` |
+| **Failure Analysis (#11)** | Sabah | Analyze the scored answers and retrieval evidence | Local / Colab | Failure taxonomy |
 
 
 ## Generate answers (#9)
@@ -69,3 +70,39 @@ The final JSONL appears after all 150 answers for a system pass validation.
 Keep the checkpoint directory between runs. It is ignored by Git and the
 runner removes each completed checkpoint after publishing the final file.
 Check that all four retrieval-based answer files exist before scoring.
+
+
+## Score retrieval and answers (#10)
+
+Run `python3 -m src.score_results` from the repository root after answer
+generation. Scoring runs offline. It reports the core 80 and full 150 separately,
+with `B_wrongctx` and the retrieval-only `C1_oracle` under diagnostics.
+
+- `summary.json` reports mean page Recall@5 and Precision@5, plus overall,
+  lookup, and numerical answer metrics where applicable. Page metrics use
+  distinct zero-based document/page pairs per question.
+- `per_question.jsonl` records each question's scores and answer outcome.
+  Filter for `"outcome": "review"` to find the comparisons that need adjudication.
+
+The automatic pass recognizes explicit abstentions and direct factual matches.
+It compares standalone quantities and a uniquely emphasized quantity in an
+explanation at ±1% relative tolerance when the units are compatible. This
+includes numeric lookup answers. For reference zero, a numeric
+match must equal zero. Explanatory, multipart, or ambiguous answers go to
+review. The denominator includes all questions in each group. A confident
+error means an answer given as incorrect rather than an abstention.
+While reviews are pending, the summary shows possible accuracy and confident
+error rate bounds. A single rate appears once every answer in the group has a
+verdict.
+
+After two teammates agree on a verdict, add it to a decisions JSONL file and
+rerun `python3 -m src.score_results --decisions path/to/decisions.jsonl`.
+Each line identifies the system, question, agreed outcome, and both reviewers:
+
+```json
+{"system":"B","question_id":"<question ID>","outcome":"incorrect","reviewers":["Reviewer one","Reviewer two"]}
+```
+
+The example illustrates the file format. Enter a verdict after both reviewers
+have checked the answer. The accepted outcomes are `correct`, `incorrect`, and
+`abstained`.
