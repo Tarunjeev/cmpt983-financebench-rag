@@ -1,0 +1,654 @@
+{
+  "main_systems": {
+    "A": {
+      "core80": {
+        "questions": 80,
+        "answers": {
+          "overall": {
+            "questions": 80,
+            "correct": 0,
+            "incorrect": 3,
+            "abstained": 48,
+            "review": 29,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.3625
+            },
+            "abstention_rate": 0.6,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0375,
+              "upper": 0.4
+            }
+          },
+          "lookup": {
+            "questions": 37,
+            "correct": 0,
+            "incorrect": 3,
+            "abstained": 17,
+            "review": 17,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.4594594594594595
+            },
+            "abstention_rate": 0.4594594594594595,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.08108108108108109,
+              "upper": 0.5405405405405406
+            }
+          },
+          "numerical": {
+            "questions": 43,
+            "correct": 0,
+            "incorrect": 0,
+            "abstained": 31,
+            "review": 12,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.27906976744186046
+            },
+            "abstention_rate": 0.7209302325581395,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0,
+              "upper": 0.27906976744186046
+            }
+          }
+        }
+      },
+      "full150": {
+        "questions": 150,
+        "answers": {
+          "overall": {
+            "questions": 150,
+            "correct": 3,
+            "incorrect": 4,
+            "abstained": 91,
+            "review": 52,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.02,
+              "upper": 0.36666666666666664
+            },
+            "abstention_rate": 0.6066666666666667,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.02666666666666667,
+              "upper": 0.37333333333333335
+            }
+          },
+          "lookup": {
+            "questions": 76,
+            "correct": 2,
+            "incorrect": 4,
+            "abstained": 36,
+            "review": 34,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.02631578947368421,
+              "upper": 0.47368421052631576
+            },
+            "abstention_rate": 0.47368421052631576,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.05263157894736842,
+              "upper": 0.5
+            }
+          },
+          "numerical": {
+            "questions": 74,
+            "correct": 1,
+            "incorrect": 0,
+            "abstained": 55,
+            "review": 18,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.013513513513513514,
+              "upper": 0.25675675675675674
+            },
+            "abstention_rate": 0.7432432432432432,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0,
+              "upper": 0.24324324324324326
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "core80": {
+        "questions": 80,
+        "retrieval": {
+          "recall_at_5": 0.275,
+          "precision_at_5": 0.07041666666666667
+        },
+        "answers": {
+          "overall": {
+            "questions": 80,
+            "correct": 6,
+            "incorrect": 3,
+            "abstained": 48,
+            "review": 23,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.075,
+              "upper": 0.3625
+            },
+            "abstention_rate": 0.6,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0375,
+              "upper": 0.325
+            }
+          },
+          "lookup": {
+            "questions": 37,
+            "correct": 1,
+            "incorrect": 1,
+            "abstained": 20,
+            "review": 15,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.02702702702702703,
+              "upper": 0.43243243243243246
+            },
+            "abstention_rate": 0.5405405405405406,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.02702702702702703,
+              "upper": 0.43243243243243246
+            }
+          },
+          "numerical": {
+            "questions": 43,
+            "correct": 5,
+            "incorrect": 2,
+            "abstained": 28,
+            "review": 8,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.11627906976744186,
+              "upper": 0.3023255813953488
+            },
+            "abstention_rate": 0.6511627906976745,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.046511627906976744,
+              "upper": 0.23255813953488372
+            }
+          }
+        }
+      },
+      "full150": {
+        "questions": 150,
+        "retrieval": {
+          "recall_at_5": 0.31333333333333335,
+          "precision_at_5": 0.07777777777777778
+        },
+        "answers": {
+          "overall": {
+            "questions": 150,
+            "correct": 13,
+            "incorrect": 4,
+            "abstained": 87,
+            "review": 46,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.08666666666666667,
+              "upper": 0.3933333333333333
+            },
+            "abstention_rate": 0.58,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.02666666666666667,
+              "upper": 0.3333333333333333
+            }
+          },
+          "lookup": {
+            "questions": 76,
+            "correct": 7,
+            "incorrect": 1,
+            "abstained": 39,
+            "review": 29,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.09210526315789473,
+              "upper": 0.47368421052631576
+            },
+            "abstention_rate": 0.5131578947368421,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.013157894736842105,
+              "upper": 0.39473684210526316
+            }
+          },
+          "numerical": {
+            "questions": 74,
+            "correct": 6,
+            "incorrect": 3,
+            "abstained": 48,
+            "review": 17,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.08108108108108109,
+              "upper": 0.3108108108108108
+            },
+            "abstention_rate": 0.6486486486486487,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.04054054054054054,
+              "upper": 0.2702702702702703
+            }
+          }
+        }
+      }
+    },
+    "C1": {
+      "core80": {
+        "questions": 80,
+        "retrieval": {
+          "recall_at_5": 0.44375,
+          "precision_at_5": 0.12125
+        },
+        "answers": {
+          "overall": {
+            "questions": 80,
+            "correct": 7,
+            "incorrect": 1,
+            "abstained": 35,
+            "review": 37,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0875,
+              "upper": 0.55
+            },
+            "abstention_rate": 0.4375,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0125,
+              "upper": 0.475
+            }
+          },
+          "lookup": {
+            "questions": 37,
+            "correct": 2,
+            "incorrect": 0,
+            "abstained": 14,
+            "review": 21,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.05405405405405406,
+              "upper": 0.6216216216216216
+            },
+            "abstention_rate": 0.3783783783783784,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0,
+              "upper": 0.5675675675675675
+            }
+          },
+          "numerical": {
+            "questions": 43,
+            "correct": 5,
+            "incorrect": 1,
+            "abstained": 21,
+            "review": 16,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.11627906976744186,
+              "upper": 0.4883720930232558
+            },
+            "abstention_rate": 0.4883720930232558,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.023255813953488372,
+              "upper": 0.3953488372093023
+            }
+          }
+        }
+      },
+      "full150": {
+        "questions": 150,
+        "retrieval": {
+          "recall_at_5": 0.45,
+          "precision_at_5": 0.12022222222222223
+        },
+        "answers": {
+          "overall": {
+            "questions": 150,
+            "correct": 13,
+            "incorrect": 1,
+            "abstained": 61,
+            "review": 75,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.08666666666666667,
+              "upper": 0.5866666666666667
+            },
+            "abstention_rate": 0.4066666666666667,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.006666666666666667,
+              "upper": 0.5066666666666667
+            }
+          },
+          "lookup": {
+            "questions": 76,
+            "correct": 8,
+            "incorrect": 0,
+            "abstained": 30,
+            "review": 38,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.10526315789473684,
+              "upper": 0.6052631578947368
+            },
+            "abstention_rate": 0.39473684210526316,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0,
+              "upper": 0.5
+            }
+          },
+          "numerical": {
+            "questions": 74,
+            "correct": 5,
+            "incorrect": 1,
+            "abstained": 31,
+            "review": 37,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.06756756756756757,
+              "upper": 0.5675675675675675
+            },
+            "abstention_rate": 0.4189189189189189,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.013513513513513514,
+              "upper": 0.5135135135135135
+            }
+          }
+        }
+      }
+    },
+    "C2": {
+      "core80": {
+        "questions": 80,
+        "retrieval": {
+          "recall_at_5": 0.425,
+          "precision_at_5": 0.113125
+        },
+        "answers": {
+          "overall": {
+            "questions": 80,
+            "correct": 8,
+            "incorrect": 1,
+            "abstained": 37,
+            "review": 34,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.1,
+              "upper": 0.525
+            },
+            "abstention_rate": 0.4625,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0125,
+              "upper": 0.4375
+            }
+          },
+          "lookup": {
+            "questions": 37,
+            "correct": 4,
+            "incorrect": 1,
+            "abstained": 18,
+            "review": 14,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.10810810810810811,
+              "upper": 0.4864864864864865
+            },
+            "abstention_rate": 0.4864864864864865,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.02702702702702703,
+              "upper": 0.40540540540540543
+            }
+          },
+          "numerical": {
+            "questions": 43,
+            "correct": 4,
+            "incorrect": 0,
+            "abstained": 19,
+            "review": 20,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.09302325581395349,
+              "upper": 0.5581395348837209
+            },
+            "abstention_rate": 0.4418604651162791,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0,
+              "upper": 0.46511627906976744
+            }
+          }
+        }
+      },
+      "full150": {
+        "questions": 150,
+        "retrieval": {
+          "recall_at_5": 0.43333333333333335,
+          "precision_at_5": 0.11911111111111111
+        },
+        "answers": {
+          "overall": {
+            "questions": 150,
+            "correct": 16,
+            "incorrect": 1,
+            "abstained": 67,
+            "review": 66,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.10666666666666667,
+              "upper": 0.5466666666666666
+            },
+            "abstention_rate": 0.44666666666666666,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.006666666666666667,
+              "upper": 0.44666666666666666
+            }
+          },
+          "lookup": {
+            "questions": 76,
+            "correct": 10,
+            "incorrect": 1,
+            "abstained": 34,
+            "review": 31,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.13157894736842105,
+              "upper": 0.5394736842105263
+            },
+            "abstention_rate": 0.4473684210526316,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.013157894736842105,
+              "upper": 0.42105263157894735
+            }
+          },
+          "numerical": {
+            "questions": 74,
+            "correct": 6,
+            "incorrect": 0,
+            "abstained": 33,
+            "review": 35,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.08108108108108109,
+              "upper": 0.5540540540540541
+            },
+            "abstention_rate": 0.44594594594594594,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.0,
+              "upper": 0.47297297297297297
+            }
+          }
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "B_wrongctx": {
+      "core80": {
+        "questions": 80,
+        "retrieval": {
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0
+        },
+        "answers": {
+          "overall": {
+            "questions": 80,
+            "correct": 0,
+            "incorrect": 4,
+            "abstained": 70,
+            "review": 6,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.075
+            },
+            "abstention_rate": 0.875,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.05,
+              "upper": 0.125
+            }
+          },
+          "lookup": {
+            "questions": 37,
+            "correct": 0,
+            "incorrect": 3,
+            "abstained": 30,
+            "review": 4,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.10810810810810811
+            },
+            "abstention_rate": 0.8108108108108109,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.08108108108108109,
+              "upper": 0.1891891891891892
+            }
+          },
+          "numerical": {
+            "questions": 43,
+            "correct": 0,
+            "incorrect": 1,
+            "abstained": 40,
+            "review": 2,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.046511627906976744
+            },
+            "abstention_rate": 0.9302325581395349,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.023255813953488372,
+              "upper": 0.06976744186046512
+            }
+          }
+        }
+      },
+      "full150": {
+        "questions": 150,
+        "retrieval": {
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0
+        },
+        "answers": {
+          "overall": {
+            "questions": 150,
+            "correct": 0,
+            "incorrect": 4,
+            "abstained": 133,
+            "review": 13,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.08666666666666667
+            },
+            "abstention_rate": 0.8866666666666667,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.02666666666666667,
+              "upper": 0.11333333333333333
+            }
+          },
+          "lookup": {
+            "questions": 76,
+            "correct": 0,
+            "incorrect": 3,
+            "abstained": 66,
+            "review": 7,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.09210526315789473
+            },
+            "abstention_rate": 0.868421052631579,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.039473684210526314,
+              "upper": 0.13157894736842105
+            }
+          },
+          "numerical": {
+            "questions": 74,
+            "correct": 0,
+            "incorrect": 1,
+            "abstained": 67,
+            "review": 6,
+            "accuracy": null,
+            "accuracy_bounds": {
+              "lower": 0.0,
+              "upper": 0.08108108108108109
+            },
+            "abstention_rate": 0.9054054054054054,
+            "confidently_incorrect_rate": null,
+            "confidently_incorrect_rate_bounds": {
+              "lower": 0.013513513513513514,
+              "upper": 0.0945945945945946
+            }
+          }
+        }
+      }
+    },
+    "C1_oracle": {
+      "core80": {
+        "questions": 80,
+        "retrieval": {
+          "recall_at_5": 0.46875,
+          "precision_at_5": 0.12687500000000002
+        }
+      },
+      "full150": {
+        "questions": 150,
+        "retrieval": {
+          "recall_at_5": 0.4866666666666667,
+          "precision_at_5": 0.13077777777777777
+        }
+      }
+    }
+  }
+}
