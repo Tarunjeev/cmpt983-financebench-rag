@@ -29,5 +29,43 @@ Run all unit tests locally:
 | **System B + `B_wrongctx` (#6)** | Kevin | `.venv/bin/python -m src.retrieve_b --verify` (or `notebooks/run_system_b.ipynb`) | Local CPU (~10 s) or Colab | `results/retrieval_B.jsonl`, `results/retrieval_B_wrongctx.jsonl` |
 | **System C1/C2 + `C1_oracle` (#7)** | Kevin | `.venv/bin/python -m src.retrieve_c --stage all --verify` (or `notebooks/run_system_c.ipynb`) | Colab GPU (~30 s) or Local CPU (~3–6 min) | `results/retrieval_C1.jsonl`, `results/retrieval_C2.jsonl`, `results/retrieval_C1_oracle.jsonl` |
 | **System A Baseline (#8)** | Tarun | `notebooks/no_rag_baseline.ipynb` | Colab + Groq API | `results/answers_A.jsonl` (150 answers) |
-| **RAG Answer Generation (#9)** | Sabah | Uses `configs/experiment.json`, `prompts/shared_prompt.md`, and `results/retrieval_*.jsonl` | Colab + Groq API | `results/answers_{B,C1,C2,B_wrongctx}.jsonl` |
+| **RAG Answer Generation (#9)** | Sabah | `python -m src.generate_answers` | Colab + Groq API | `results/answers_{B,C1,C2,B_wrongctx}.jsonl` |
 | **Scoring & Failure Analysis (#10–#11)** | Sabah | Evaluates `results/retrieval_*.jsonl` & `results/answers_*.jsonl` against `data/eval_set.jsonl` | Colab / Local | Recall@5, Precision@5, accuracy, failure taxonomy |
+
+
+## Generate answers (#9)
+
+Run from the repository root. Check the saved inputs and the existing
+System A baseline without using the API:
+
+```bash
+python3 -m src.generate_answers --check
+```
+
+Install the Groq SDK in your Python environment with `python3 -m pip install groq`
+and set `GROQ_API_KEY` in that environment. In Colab, load the key from Colab
+Secrets into the environment before invoking the module.
+
+```bash
+python3 -m src.generate_answers --system B --sample 1
+python3 -m src.generate_answers
+python3 -m src.generate_answers --check
+```
+
+The sample prints model responses without writing answer files. The full run
+uses the checked-in retrieval output for B, C1, C2, and the wrong-context
+diagnostic. It sends the unchanged question and five excerpts in retrieval rank
+order. Pass `--system` to run an individual condition. The runner also supports
+`--system A` without context and reuses the committed baseline when present.
+
+The runner saves each successful answer in a per-system checkpoint under
+`results/.answer-checkpoints/`. If Groq returns a rate-limit error or the run
+is interrupted, wait until quota is available and rerun the same command.
+The runner verifies that the prompt, settings, questions, and excerpts still
+match the checkpoint, then starts at the first unanswered question.
+`--check` reports checkpoint progress without using the API.
+
+The final JSONL appears after all 150 answers for a system pass validation.
+Keep the checkpoint directory between runs. It is ignored by Git and the
+runner removes each completed checkpoint after publishing the final file.
+Check that all four retrieval-based answer files exist before scoring.
