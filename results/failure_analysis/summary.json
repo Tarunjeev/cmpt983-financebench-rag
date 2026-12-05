@@ -1,0 +1,182 @@
+{
+  "core80": {
+    "questions": 80,
+    "outcomes": {
+      "A": {
+        "correct": 16,
+        "incorrect": 16,
+        "abstained": 48
+      },
+      "B": {
+        "correct": 18,
+        "incorrect": 14,
+        "abstained": 48
+      },
+      "C1": {
+        "correct": 32,
+        "incorrect": 13,
+        "abstained": 35
+      },
+      "C2": {
+        "correct": 30,
+        "incorrect": 13,
+        "abstained": 37
+      }
+    },
+    "failure_counts": {
+      "B": {
+        "retriever_failure": 10,
+        "generator_failure": 4,
+        "partial_gold_coverage": 0
+      },
+      "C2": {
+        "retriever_failure": 7,
+        "generator_failure": 6,
+        "partial_gold_coverage": 1
+      }
+    },
+    "paired_with_A": {
+      "B": {
+        "correct": {
+          "correct": 6,
+          "incorrect": 2,
+          "abstained": 8
+        },
+        "incorrect": {
+          "correct": 3,
+          "incorrect": 3,
+          "abstained": 10
+        },
+        "abstained": {
+          "correct": 9,
+          "incorrect": 9,
+          "abstained": 30
+        }
+      },
+      "C1": {
+        "correct": {
+          "correct": 9,
+          "incorrect": 2,
+          "abstained": 5
+        },
+        "incorrect": {
+          "correct": 5,
+          "incorrect": 1,
+          "abstained": 10
+        },
+        "abstained": {
+          "correct": 18,
+          "incorrect": 10,
+          "abstained": 20
+        }
+      },
+      "C2": {
+        "correct": {
+          "correct": 7,
+          "incorrect": 1,
+          "abstained": 8
+        },
+        "incorrect": {
+          "correct": 7,
+          "incorrect": 2,
+          "abstained": 7
+        },
+        "abstained": {
+          "correct": 16,
+          "incorrect": 10,
+          "abstained": 22
+        }
+      }
+    }
+  },
+  "full150": {
+    "questions": 150,
+    "outcomes": {
+      "A": {
+        "correct": 31,
+        "incorrect": 28,
+        "abstained": 91
+      },
+      "B": {
+        "correct": 46,
+        "incorrect": 17,
+        "abstained": 87
+      },
+      "C1": {
+        "correct": 71,
+        "incorrect": 18,
+        "abstained": 61
+      },
+      "C2": {
+        "correct": 67,
+        "incorrect": 16,
+        "abstained": 67
+      }
+    },
+    "failure_counts": {
+      "B": {
+        "retriever_failure": 11,
+        "generator_failure": 6,
+        "partial_gold_coverage": 0
+      },
+      "C2": {
+        "retriever_failure": 10,
+        "generator_failure": 6,
+        "partial_gold_coverage": 1
+      }
+    },
+    "paired_with_A": {
+      "B": {
+        "correct": {
+          "correct": 14,
+          "incorrect": 2,
+          "abstained": 15
+        },
+        "incorrect": {
+          "correct": 6,
+          "incorrect": 4,
+          "abstained": 18
+        },
+        "abstained": {
+          "correct": 26,
+          "incorrect": 11,
+          "abstained": 54
+        }
+      },
+      "C1": {
+        "correct": {
+          "correct": 19,
+          "incorrect": 2,
+          "abstained": 10
+        },
+        "incorrect": {
+          "correct": 8,
+          "incorrect": 4,
+          "abstained": 16
+        },
+        "abstained": {
+          "correct": 44,
+          "incorrect": 12,
+          "abstained": 35
+        }
+      },
+      "C2": {
+        "correct": {
+          "correct": 18,
+          "incorrect": 1,
+          "abstained": 12
+        },
+        "incorrect": {
+          "correct": 12,
+          "incorrect": 4,
+          "abstained": 12
+        },
+        "abstained": {
+          "correct": 37,
+          "incorrect": 11,
+          "abstained": 43
+        }
+      }
+    }
+  }
+}
