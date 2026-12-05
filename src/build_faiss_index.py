@@ -169,10 +169,10 @@ def _resolve_paths(root: Path, cfg: dict[str, Any]) -> tuple[Path, Path, Path, P
 
 
 def build_index(
-    repo_root: Path | None = None,
-    batch_size: int | None = None,
-    device: str | None = None,
-    limit: int | None = None,
+        repo_root: Path | None = None,
+        batch_size: int | None = None,
+        device: str | None = None,
+        limit: int | None = None,
 ) -> dict[str, Any]:
     """Encode chunks with BGE and write the shared FAISS IndexFlatIP + sidecar."""
     import faiss
@@ -251,8 +251,8 @@ def build_index(
 
 
 def load_shared_index(
-    repo_root: Path | None = None,
-    verify_sha256: bool = True,
+        repo_root: Path | None = None,
+        verify_sha256: bool = True,
 ) -> tuple[Any, list[dict[str, Any]], dict[str, Any]]:
     """Load the shared FAISS index, aligned metadata sidecar, and manifest."""
     import faiss
@@ -284,11 +284,11 @@ def load_shared_index(
 
 
 def verify_index(
-    repo_root: Path | None = None,
-    sample_norm_checks: int = 500,
-    self_retrieval_checks: int = 5,
-    seed: int = 42,
-    device: str | None = None,
+        repo_root: Path | None = None,
+        sample_norm_checks: int = 500,
+        self_retrieval_checks: int = 5,
+        seed: int = 42,
+        device: str | None = None,
 ) -> dict[str, Any]:
     """Verify FAISS count, dimension, unit norms, metadata alignment, and retrieval."""
     import faiss
@@ -380,7 +380,8 @@ def verify_index(
     if any(s < -1.01 or s > 1.01 for s in score_list):
         raise AssertionError(f"Cosine scores out of bounds: {score_list}")
 
-    print(f"Verification passed ({ntotal} vectors, dim={index.d}, max_norm_err={max_norm_err:.2e}, min_self_score={min_self_score:.6f})")
+    print(
+        f"Verification passed ({ntotal} vectors, dim={index.d}, max_norm_err={max_norm_err:.2e}, min_self_score={min_self_score:.6f})")
     print(f"Sanity query: {SANITY_QUERY!r}")
     for rank, (score, cid_idx) in enumerate(zip(score_list, q_ids[0]), start=1):
         m = metadata[int(cid_idx)]

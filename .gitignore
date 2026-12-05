@@ -224,9 +224,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Local/Colab FAISS index binaries & downloaded PDFs (keep index/index_meta.json tracked)
-index/faiss.index
-index/chunk_metadata.jsonl
+# Archive bundles & downloaded PDFs (FAISS index & chunk metadata are tracked)
 index/*.zip
 data/pdfs/
 
