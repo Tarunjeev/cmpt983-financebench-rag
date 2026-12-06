@@ -6,10 +6,10 @@ Issue #11 labels all answers that the finalized #10 scores marked incorrect for 
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Core 80 | B | 18 | 14 | 48 | 10 | 4 |
 | Core 80 | C2 | 30 | 13 | 37 | 7 | 6 |
-| Full 150 | B | 46 | 17 | 87 | 11 | 6 |
-| Full 150 | C2 | 67 | 16 | 67 | 10 | 6 |
+| Full 150 | B | 45 | 18 | 87 | 12 | 6 |
+| Full 150 | C2 | 65 | 18 | 67 | 11 | 7 |
 
-On the full evaluation set, 21 of 33 incorrect answers came from runs with no reference page in the top five. C2 gave 21 more correct answers than B overall and abstained on 20 fewer questions.
+On the full evaluation set, 23 of 36 incorrect answers came from runs with no reference page in the top five. C2 gave 20 more correct answers than B overall and abstained on 20 fewer questions.
 
 ## Examples
 
@@ -27,12 +27,12 @@ Each column counts the same questions across the two systems. “Incorrect” me
 
 | Evaluation set | RAG system | A incorrect, RAG correct | Both correct | A correct, RAG incorrect | Both incorrect |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Core 80 | B | 3 | 6 | 2 | 3 |
-| Core 80 | C1 | 5 | 9 | 2 | 1 |
-| Core 80 | C2 | 7 | 7 | 1 | 2 |
-| Full 150 | B | 6 | 14 | 2 | 4 |
-| Full 150 | C1 | 8 | 19 | 2 | 4 |
-| Full 150 | C2 | 12 | 18 | 1 | 4 |
+| Core 80 | B | 4 | 5 | 2 | 3 |
+| Core 80 | C1 | 6 | 8 | 2 | 1 |
+| Core 80 | C2 | 8 | 6 | 1 | 2 |
+| Full 150 | B | 8 | 11 | 3 | 4 |
+| Full 150 | C1 | 10 | 17 | 2 | 4 |
+| Full 150 | C2 | 13 | 15 | 2 | 5 |
 
 ## Reproduce
 
