@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import fcntl
 import hashlib
 import json
 import os
@@ -173,6 +172,9 @@ def run_system(client, settings, prompt, questions, system, contexts, texts, out
             answer = request_answer(client, settings, system, qid, messages)
             print(f"{system} {qid}: {answer}")
         return
+
+    # Checkpoint locking is only needed for runs that write answer files.
+    import fcntl
 
     checkpoint = checkpoint_path(output)
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
