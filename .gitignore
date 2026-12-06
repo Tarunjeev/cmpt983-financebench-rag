@@ -228,3 +228,5 @@ __marimo__/
 index/*.zip
 data/pdfs/
 
+# Local answer generation progress
+results/.answer-checkpoints/

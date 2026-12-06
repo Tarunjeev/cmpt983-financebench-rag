@@ -73,8 +73,8 @@
     "C1_oracle": {
       "purpose": "Measure metadata-filtering performance without question-parsing errors",
       "uses_gold_metadata": true,
-      "retrieval_only": true,
-      "generation_enabled": false
+      "retrieval_only": false,
+      "generation_enabled": true
     }
   }
 }
