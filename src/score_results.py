@@ -12,7 +12,7 @@ from statistics import mean
 
 from src.build_faiss_index import load_config, resolve_repo_root
 from src.generate_answers import (
-    RAG_SYSTEMS, load_contexts, load_corpus, read_jsonl, validate_answer_rows, write_atomically,
+    load_contexts, load_corpus, read_jsonl, validate_answer_rows, write_atomically,
 )
 from src.retrieval_utils import load_eval_questions
 
@@ -138,7 +138,7 @@ def score_answer(question, prediction):
 
 
 def page_scores(chunk_ids, pages_by_chunk, reference_pages):
-    retrieved = {pages_by_chunk[chunk_id] for chunk_id in chunk_ids}
+    retrieved = {pages_by_chunk[chunk_id] for chunk_id in chunk_ids[:5]}
     matched = len(retrieved & reference_pages)
     return {
         "recall_at_5": matched / len(reference_pages),
@@ -235,14 +235,12 @@ def evaluate(root, decisions):
 
     results = {}
     unused_decisions = set(decisions)
-    for system in ("A", *RAG_SYSTEMS, "C1_oracle"):
+    for system in (*config["systems"], *config["diagnostic_systems"]):
         contexts = load_contexts(root, config, system, question_ids, chunks)
-        answers = {}
-        if system != "C1_oracle":
-            path = root / config["output_paths"]["answers"].format(system=system)
-            answer_rows = read_jsonl(path)
-            validate_answer_rows(answer_rows, path, system, contexts)
-            answers = {row["question_id"]: row["answer"] for row in answer_rows}
+        path = root / config["output_paths"]["answers"].format(system=system)
+        answer_rows = read_jsonl(path)
+        validate_answer_rows(answer_rows, path, system, contexts)
+        answers = {row["question_id"]: row["answer"] for row in answer_rows}
 
         scored = []
         for question in rows:
@@ -255,16 +253,15 @@ def evaluate(root, decisions):
             }
             if system != "A":
                 row["retrieval"] = page_scores(contexts[qid], pages_by_chunk, evidence[qid])
-            if qid in answers:
-                outcome, method = score_answer(question, answers[qid])
-                key = (system, qid)
-                if key in decisions:
-                    unused_decisions.remove(key)
-                    outcome, method = decisions[key], "reviewed"
-                row.update(
-                    question=question["question"], reference_answer=question["answer"],
-                    answer=answers[qid], outcome=outcome, match_method=method,
-                )
+            outcome, method = score_answer(question, answers[qid])
+            key = (system, qid)
+            if key in decisions:
+                unused_decisions.remove(key)
+                outcome, method = decisions[key], "reviewed"
+            row.update(
+                question=question["question"], reference_answer=question["answer"],
+                answer=answers[qid], outcome=outcome, match_method=method,
+            )
             scored.append(row)
         results[system] = scored
 

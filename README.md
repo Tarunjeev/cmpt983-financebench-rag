@@ -76,11 +76,15 @@ Check that all five retrieval-based answer files exist before scoring.
 
 Run `python3 -m src.score_results` from the repository root after answer
 generation. Scoring runs offline. It reports the core 80 and full 150 separately,
-with `B_wrongctx` and the retrieval-only `C1_oracle` under diagnostics.
+with answer scores for A, B, C1, C2, and both diagnostics (
+`B_wrongctx` and `C1_oracle`). The full set contains 76 lookup and 74 numerical
+questions. System A has no retrieval scores because it retrieves no pages.
 
 - `summary.json` reports mean page Recall@5 and Precision@5, plus overall,
   lookup, and numerical answer metrics where applicable. Page metrics use
-  distinct zero-based document/page pairs per question.
+  distinct zero-based document/page pairs from the five highest-ranked chunks.
+  Recall divides the number of matched pages by the number of reference pages.
+  Precision divides by the number of distinct retrieved pages, which can be less than five.
 - `per_question.jsonl` records each question's scores and answer outcome.
   Filter for `"outcome": "review"` to find the comparisons that need adjudication.
 

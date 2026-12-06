@@ -1,6 +1,11 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from src.score_results import answer_metrics, compare_numbers, page_scores, score_answer
+from src.score_results import (
+    answer_metrics, compare_numbers, load_decisions, page_scores, score_answer, summarize,
+)
 
 
 class ScoreResultsTest(unittest.TestCase):
@@ -36,3 +41,51 @@ class ScoreResultsTest(unittest.TestCase):
         self.assertEqual(metrics["accuracy_bounds"], {"lower": 0.25, "upper": 0.5})
         self.assertEqual(metrics["abstention_rate"], 0.25)
         self.assertEqual(answer_metrics(rows[:-1])["accuracy"], 1 / 3)
+
+    def test_page_scores_ignore_chunks_below_rank_five(self):
+        chunks = {str(rank): ("filing", rank) for rank in range(1, 7)}
+        scores = page_scores(list(chunks), chunks, {("filing", 6)})
+        self.assertEqual(scores, {"recall_at_5": 0.0, "precision_at_5": 0.0})
+
+    def test_load_decisions_validates_outcomes_reviewers_and_unique_keys(self):
+        valid = {
+            "system": "B", "question_id": "q1", "outcome": "incorrect",
+            "reviewers": ["Sabah", "Tarun"],
+        }
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "decisions.jsonl"
+            path.write_text(json.dumps(valid) + "\n", encoding="utf-8")
+            self.assertEqual(load_decisions(path), {("B", "q1"): "incorrect"})
+            for rows in (
+                [valid, valid],
+                [dict(valid, outcome="review")],
+                [dict(valid, reviewers=["Sabah", " sabah "])],
+                [dict(valid, reviewers=["Sabah"])],
+            ):
+                with self.subTest(rows=rows):
+                    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "Invalid or duplicate review decision"):
+                        load_decisions(path)
+
+    def test_summarize_keeps_core_and_full_scopes_separate(self):
+        rows = [
+            {
+                "eval_subset": "core80", "question_category": "lookup", "outcome": "correct",
+                "retrieval": {"recall_at_5": 1.0, "precision_at_5": 0.5},
+            },
+            {
+                "eval_subset": "extended", "question_category": "numerical", "outcome": "incorrect",
+                "retrieval": {"recall_at_5": 0.0, "precision_at_5": 0.0},
+            },
+        ]
+        result = summarize(rows)
+        core = result["core80"]
+        full = result["full150"]
+        self.assertEqual(core["questions"], 1)
+        self.assertEqual(full["questions"], 2)
+        self.assertEqual(core["retrieval"], {"recall_at_5": 1.0, "precision_at_5": 0.5})
+        self.assertEqual(full["retrieval"], {"recall_at_5": 0.5, "precision_at_5": 0.25})
+        self.assertEqual(core["answers"]["overall"]["accuracy"], 1.0)
+        self.assertEqual(core["answers"]["numerical"]["questions"], 0)
+        self.assertEqual(full["answers"]["overall"]["accuracy"], 0.5)
+        self.assertEqual(full["answers"]["numerical"]["accuracy"], 0.0)
