@@ -29,7 +29,7 @@ Run all unit tests locally:
 | **System B + `B_wrongctx` (#6)** | Kevin | `.venv/bin/python -m src.retrieve_b --verify` (or `notebooks/run_system_b.ipynb`) | Local CPU (~10 s) or Colab | `results/retrieval_B.jsonl`, `results/retrieval_B_wrongctx.jsonl` |
 | **System C1/C2 + `C1_oracle` (#7)** | Kevin | `.venv/bin/python -m src.retrieve_c --stage all --verify` (or `notebooks/run_system_c.ipynb`) | Colab GPU (~30 s) or Local CPU (~3–6 min) | `results/retrieval_C1.jsonl`, `results/retrieval_C2.jsonl`, `results/retrieval_C1_oracle.jsonl` |
 | **System A Baseline (#8)** | Tarun | `notebooks/no_rag_baseline.ipynb` | Colab + Groq API | `results/answers_A.jsonl` (150 answers) |
-| **RAG Answer Generation (#9)** | Sabah | `python -m src.generate_answers` | Colab + Groq API | `results/answers_{B,C1,C2,B_wrongctx}.jsonl` |
+| **RAG Answer Generation (#9)** | Sabah | `python -m src.generate_answers` | Colab + Groq API | `results/answers_{B,C1,C2,B_wrongctx,C1_oracle}.jsonl` |
 | **Scoring & Failure Analysis (#10–#11)** | Sabah | Evaluates `results/retrieval_*.jsonl` & `results/answers_*.jsonl` against `data/eval_set.jsonl` | Colab / Local | Recall@5, Precision@5, accuracy, failure taxonomy |
 
 
@@ -53,8 +53,8 @@ python3 -m src.generate_answers --check
 ```
 
 The sample prints model responses without writing answer files. The full run
-uses the checked-in retrieval output for B, C1, C2, and the wrong-context
-diagnostic. It sends the unchanged question and five excerpts in retrieval rank
+uses the checked-in retrieval output for B, C1, C2, and the two diagnostics.
+To generate only the oracle answers, run `python3 -m src.generate_answers --system C1_oracle`. It sends the unchanged question and five excerpts in retrieval rank
 order. Pass `--system` to run an individual condition. The runner also supports
 `--system A` without context and reuses the committed baseline when present.
 
@@ -68,4 +68,4 @@ match the checkpoint, then starts at the first unanswered question.
 The final JSONL appears after all 150 answers for a system pass validation.
 Keep the checkpoint directory between runs. It is ignored by Git and the
 runner removes each completed checkpoint after publishing the final file.
-Check that all four retrieval-based answer files exist before scoring.
+Check that all five retrieval-based answer files exist before scoring.

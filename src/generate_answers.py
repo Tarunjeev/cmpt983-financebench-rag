@@ -13,7 +13,7 @@ from pathlib import Path
 from src.build_faiss_index import iter_chunks, load_config, resolve_repo_root, sha256_file
 from src.retrieval_utils import load_eval_questions, validate_retrieval_file
 
-RAG_SYSTEMS = ("B", "C1", "C2", "B_wrongctx")
+RAG_SYSTEMS = ("B", "C1", "C2", "B_wrongctx", "C1_oracle")
 
 
 def read_jsonl(path):
@@ -211,7 +211,7 @@ def run_system(client, settings, prompt, questions, system, contexts, texts, out
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--system", choices=("A", *RAG_SYSTEMS), action="append",
-                        help="Repeat to select systems. Defaults to B, C1, C2 and B_wrongctx.")
+                        help="Repeat to select systems. Defaults to B, C1, C2, B_wrongctx and C1_oracle.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true",
                       help="Validate inputs and any existing answers without calling Groq.")

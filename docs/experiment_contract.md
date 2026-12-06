@@ -236,7 +236,9 @@ Sabah generates and evaluates the answers.
 Use gold company and fiscal-year metadata to evaluate how
 well metadata filtering performs without parsing errors.
 
-This is a retrieval-only diagnostic. No answers are generated.
+Generate diagnostic answers with the same settings and shared prompt as C1.
+The generator receives the question and the five retrieved excerpts in rank order.
+Only the retrieval filter receives the gold company and fiscal year.
 
 Gold metadata is permitted only for this diagnostic and
 must never be used by the main A/B/C1/C2 systems.
