@@ -253,8 +253,8 @@
 {"system": "C1_oracle", "question_id": "financebench_id_01028", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_04660", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_01275", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
-{"system": "C1_oracle", "question_id": "financebench_id_01091", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
-{"system": "C1_oracle", "question_id": "financebench_id_01107", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
+{"system": "C1_oracle", "question_id": "financebench_id_01091", "outcome": "correct", "reviewers": ["Sabah", "Tarun"], "revision": {"previous_outcome": "incorrect", "source": "PR #23 review 6214429740", "reason": "Same affirmative material-litigation answer as C1, with an excerpt citation."}}
+{"system": "C1_oracle", "question_id": "financebench_id_01107", "outcome": "correct", "reviewers": ["Sabah", "Tarun"], "revision": {"previous_outcome": "incorrect", "source": "PR #23 review 6214429740", "reason": "Identifies material opioid litigation across the requested years, as accepted for C1."}}
 {"system": "C1_oracle", "question_id": "financebench_id_01935", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_00494", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_00299", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
@@ -268,8 +268,8 @@
 {"system": "C1_oracle", "question_id": "financebench_id_00956", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_01328", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_01476", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
-{"system": "C1_oracle", "question_id": "financebench_id_01487", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
-{"system": "C1_oracle", "question_id": "financebench_id_01936", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
+{"system": "C1_oracle", "question_id": "financebench_id_01487", "outcome": "correct", "reviewers": ["Sabah", "Tarun"], "revision": {"previous_outcome": "incorrect", "source": "PR #23 review 6214429740", "reason": "Same direction, sales, earnings and rounded margins as C1; margins within relative tolerance."}}
+{"system": "C1_oracle", "question_id": "financebench_id_01936", "outcome": "correct", "reviewers": ["Sabah", "Tarun"], "revision": {"previous_outcome": "incorrect", "source": "PR #23 review 6214429740", "reason": "Qualitative nature-and-purpose question: both answers identify employee costs as the main liability. The original C1 review explicitly accepted the breakdown while noting 126/150 implies 84% versus the 87% reference."}}
 {"system": "C1_oracle", "question_id": "financebench_id_00839", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_01279", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_03856", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
@@ -279,7 +279,7 @@
 {"system": "C1_oracle", "question_id": "financebench_id_00705", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_00215", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_00859", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
-{"system": "C1_oracle", "question_id": "financebench_id_00995", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
+{"system": "C1_oracle", "question_id": "financebench_id_00995", "outcome": "correct", "reviewers": ["Sabah", "Tarun"], "revision": {"previous_outcome": "incorrect", "source": "PR #23 review 6214429740", "reason": "Identifies the major AMD product families and custom solutions accepted in the C1 answer."}}
 {"system": "C1_oracle", "question_id": "financebench_id_00499", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_01964", "outcome": "incorrect", "reviewers": ["Sabah", "Tarun"]}
 {"system": "C1_oracle", "question_id": "financebench_id_08135", "outcome": "correct", "reviewers": ["Sabah", "Tarun"]}
